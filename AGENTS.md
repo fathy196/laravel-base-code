@@ -4,6 +4,25 @@ These standards are **mandatory** for every feature, module, and modification in
 
 ---
 
+## 🛑 Golden Rule: Feature Planning Protocol (Plan Before Coding)
+
+Whenever a user requests a new feature, module, or non-trivial change:
+1. **Never write code immediately**: Do NOT create, modify, or delete production code files, database migrations, controllers, services, or routes right away.
+2. **Present an Implementation Plan First**: Always create an implementation plan artifact to present to the user covering:
+   - Target Actor & Scope (`Admin`, `User`, `Company`, etc.)
+   - Architecture & Directory breakdown
+   - Database schema & migrations
+   - Model & auth guard setup
+   - Services layer & business rules
+   - Form Requests & API Resources
+   - Single-Action Invokable Controllers & Modular Routes
+   - Localization keys (`en` & `ar`)
+   - Frontend prompt (`docs/{user_type}/{feature}-frontend-prompt.md`) & Postman collection (`postman/{user_type}/{feature}.postman_collection.json`)
+   - Feature test scenarios
+3. **Wait for Explicit Approval**: Stop and wait for the user to review, request adjustments, or approve the plan before implementing any code.
+
+---
+
 ## 1. Authentication (JWT)
 
 - The API uses `php-open-source-saver/jwt-auth` on the `api` guard (`auth('api')`).
@@ -391,14 +410,15 @@ For entities with single or multiple file/image attachments:
 ## 15. Code Quality & Pre-Completion Checklist
 
 Before finishing any feature, verify every item below:
-1. **User-Type Scoped Hierarchy**: Controllers, Form Requests, Resources, Services, and Routes are strictly grouped under `{UserType}/` (`Admin/`, `User/`, `Company/`, etc.).
-2. **Controllers**: Purely single-action invokable, zero business logic, zero raw JSON responses.
-3. **Services**: All business logic, queries, and transactions reside inside the user-type scoped service.
-4. **Form Requests**: Used for all POST/PUT/PATCH input and list queries (validating `per_page` for `'all'` or integer).
-5. **Resources & Trait**: Responses use API Resources and the `ApiResponse` trait. Resources are lean, clean, include only necessary fields, and relations are strictly guarded with `whenLoaded()`.
-6. **List Pagination**: All resource list endpoints are paginated and support `per_page=all` while maintaining the standard paginated structure (`data`, `links`, `meta`).
-7. **Frontend Prompt (`docs/`)**: Dedicated `docs/{user_type}/{feature}-frontend-prompt.md` created with complete UI specifications, payload models, and integration prompts.
-8. **Postman Collection (`postman/`)**: Dedicated `postman/{user_type}/{feature}.postman_collection.json` created in v2.1.0 format with variables, pre-configured headers, and sample requests.
-9. **Translations**: All user-facing response messages use `__('feature.key')` in both `en` and `ar`.
-10. **Code Style**: Run `vendor/bin/pint --dirty --format agent` to format all changed PHP files.
-11. **Testing**: Run `php artisan test --compact` and ensure all feature/unit tests pass.
+1. **Plan Approved**: An implementation plan was presented and approved by the user prior to coding.
+2. **User-Type Scoped Hierarchy**: Controllers, Form Requests, Resources, Services, and Routes are strictly grouped under `{UserType}/` (`Admin/`, `User/`, `Company/`, etc.).
+3. **Controllers**: Purely single-action invokable, zero business logic, zero raw JSON responses.
+4. **Services**: All business logic, queries, and transactions reside inside the user-type scoped service.
+5. **Form Requests**: Used for all POST/PUT/PATCH input and list queries (validating `per_page` for `'all'` or integer).
+6. **Resources & Trait**: Responses use API Resources and the `ApiResponse` trait. Resources are lean, clean, include only necessary fields, and relations are strictly guarded with `whenLoaded()`.
+7. **List Pagination**: All resource list endpoints are paginated and support `per_page=all` while maintaining the standard paginated structure (`data`, `links`, `meta`).
+8. **Frontend Prompt (`docs/`)**: Dedicated `docs/{user_type}/{feature}-frontend-prompt.md` created with complete UI specifications, payload models, and integration prompts.
+9. **Postman Collection (`postman/`)**: Dedicated `postman/{user_type}/{feature}.postman_collection.json` created in v2.1.0 format with variables, pre-configured headers, and sample requests.
+10. **Translations**: All user-facing response messages use `__('feature.key')` in both `en` and `ar`.
+11. **Code Style**: Run `vendor/bin/pint --dirty --format agent` to format all changed PHP files.
+12. **Testing**: Run `php artisan test --compact` and ensure all feature/unit tests pass.
