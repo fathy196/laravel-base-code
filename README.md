@@ -1,118 +1,99 @@
-# Laravel Clean API Boilerplate & CRUD Demo 🚀
+# Al-Wathiqa / Enterprise Clean Laravel API Boilerplate 🚀
 
-هذا المشروع عبارة عن قالب هيكلي (Boilerplate / Starter Kit) يعتمد على بنية نظيفة وممتازة للتطبيقات الكبيرة وخصوصاً الـ APIs الموجهة للوحات التحكم وتطبيقات الموبايل.
-
-يحتوي المشروع على **مثال CRUD كامل لمنتج (Demo Product)** يربط كل الطبقات ببعضها بطريقة مثالية لتسهيل الفهم والمحاكاة.
+A production-ready, highly structured Laravel RESTful API starter kit and architecture template designed for multi-actor platforms (Admin, User, Company, etc.), mobile app backends, and dashboard systems.
 
 ---
 
-## 🛠️ المميزات الرئيسية (Core Features)
+## 🏛️ Architectural Highlights
 
-1. **الروات التلقائية (Dynamic Route Autoloading)**:
-   * أي ملف روات `.php` تضعه داخل المجلد الفرعي `routes/api/v1/...` يتم تضمينه تلقائياً.
-   * يتم بناء الـ **URL Prefix** للروابط تلقائياً بالاعتماد على أسماء المجلدات (Nested Folder Prefixing).
-   
-2. **الكنترولرات أحادية الإجراء (Invokable/Single Action Controllers)**:
-   * كل كنترولر يحتوي على دالة واحدة فقط `__invoke` ومسؤول عن إجراء واحد (مثل: `StoreProductController`).
-   * تزيد من تنظيم الكود وتسهل عملية الاختبار (Testing).
-
-3. **الاستجابة الموحدة (Standardized ApiResponse Trait)**:
-   * توحيد شكل الاستجابة (JSON Structure) لجميع الـ Endpoints باستخدام الـ Trait المساعد `ApiResponse`.
-
-4. **فصل منطق الأعمال (Service Layer Pattern)**:
-   * الكنترولر لا يحتوي على أكواد تعامل مباشرة مع قاعدة البيانات، بل يتم عزلها داخل فئات الـ `Services`.
-
-5. **المصادقة باستخدام JWT (JSON Web Tokens)**:
-   * الحزمة مجهزة مسبقاً وجاهزة لتأمين مساراتك باستخدام `jwt` Guard.
+- **Actor / User-Type Scoped Hierarchy**: Strict directory segregation across all layers (`Admin`, `User`, `Company`, etc.). No messy, flat controller or service directories.
+- **Single-Action Invokable Controllers**: Clean, single-responsibility `__invoke` controllers containing zero business logic.
+- **Dedicated Service Layer**: All business rules, transactions, and queries are encapsulated in domain services.
+- **Standardized API Responses**: Unified JSON envelope (`status`, `message`, `data`, `links`, `meta`) via `ApiResponse` trait and `ApiResponder`.
+- **JWT Authentication**: Fully configured JWT auth (`php-open-source-saver/jwt-auth`) with guards and token handlers.
+- **Automatic Route Discovery**: Recursive route file loader in `routes/api/v1/` automatically prefixes routes based on directory hierarchy.
+- **Flexible List Pagination**: Built-in support for `per_page=all` alongside standard limits (15, 25, 50, etc.) preserving the paginated envelope.
+- **Multilingual Support**: Header-driven locale switching (`Accept-Language: ar|en`) with relational database translation pattern.
+- **Per-Feature Frontend Prompts (`docs/`)**: Ready-to-use markdown specs for frontend developers and AI agents.
+- **Per-Feature Postman Collections (`postman/`)**: Standalone Postman v2.1.0 collections with variable placeholders for every feature.
 
 ---
 
-## 📂 الهيكل التنظيمي (Folder Structure)
+## 📂 Project Directory Structure
 
 ```text
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   └── Api/V1/        
-│   │   │       └── Demo/      <-- الكنترولرات أحادية الإجراء (Invokable)
-│   │   │           ├── ListProductsController.php
-│   │   │           ├── ShowProductController.php
-│   │   │           ├── StoreProductController.php
-│   │   │           ├── UpdateProductController.php
-│   │   │           └── DeleteProductController.php
-│   │   ├── Requests/          
-│   │   │   └── Api/V1/Demo/   <-- طبقة التحقق من صحة البيانات (Validation)
-│   │   │       ├── StoreProductRequest.php
-│   │   │       └── UpdateProductRequest.php
-│   │   └── Resources/         
-│   │       └── Api/V1/Demo/   <-- طبقة تنسيق وتغليف المخرجات (Response Format)
-│   │           └── ProductResource.php
-│   ├── Models/                
-│   │   └── DemoProduct.php    <-- نموذج قاعدة البيانات (Eloquent Model)
-│   ├── Services/              
-│   │   └── Demo/              <-- طبقة معالجة منطق الأعمال (Business Logic)
-│   │       └── ProductService.php
-│   └── Traits/
-│       └── ApiResponse.php    <-- مساعد الاستجابة الموحدة للـ APIs
-├── routes/
-│   └── api/
-│       └── v1/                
-│           └── demo/          <-- ملفات الروابط مقسمة حسب المجلدات
-│               └── products.php
-└── README.md
+app/
+├── Helpers/
+│   └── ApiResponder.php               # Unified error/success formatting
+├── Http/
+│   ├── Controllers/
+│   │   └── Api/V1/
+│   │       ├── Admin/                 # Admin-specific controllers
+│   │       └── User/                  # User-specific controllers
+│   ├── Middleware/
+│   │   └── SetApiLanguage.php         # Locale from Accept-Language header
+│   ├── Requests/
+│   │   └── Api/V1/                    # Form requests scoped by actor
+│   └── Resources/
+│       └── Api/V1/                    # Lean API resources scoped by actor
+├── Models/                            # Eloquent models
+├── Services/                          # Business logic services scoped by actor
+└── Traits/
+    └── ApiResponse.php                # Unified API response helper trait
+
+docs/                                  # Frontend integration prompts per feature
+postman/                               # Postman collections (v2.1.0) per feature
+routes/
+└── api/
+    └── v1/
+        ├── admin/                     # Admin API routes
+        └── user/                      # User API routes
 ```
 
 ---
 
-## 🚀 كيفية استخدام الاستراكشر (How to Use)
+## ⚡ Quick Start
 
-### 1. الروات (Routes)
-عند إنشاء ملف الروابط مثل `routes/api/v1/demo/products.php` بالمسارات التالية:
-```php
-Route::post('/products', StoreProductController::class);
-```
-سيتم توليد الرابط تلقائياً بناءً على المجلد الفرعي ليكون:
-`POST http://localhost:8000/api/v1/demo/products`
+### 1. Requirements
+- PHP 8.2+
+- Composer
+- SQLite / MySQL / PostgreSQL
 
-### 2. الكنترولر (Controller)
-الكنترولر يستدعي الـ Service والـ Request والـ Resource ويعيد الاستجابة كالتالي:
-```php
-class StoreProductController extends Controller
-{
-    use ApiResponse;
+### 2. Installation
+```bash
+# Clone the repository
+git clone <repository-url>
+cd <project-folder>
 
-    protected $productService;
+# Install dependencies
+composer install
 
-    public function __construct(ProductService $productService)
-    {
-        $this->productService = $productService;
-    }
+# Environment setup
+cp .env.example .env
+php artisan key:generate
+php artisan jwt:secret
 
-    public function __invoke(StoreProductRequest $request)
-    {
-        $product = $this->productService->store($request->validated());
+# Run migrations
+php artisan migrate
 
-        return $this->success(
-            new ProductResource($product),
-            'Product created successfully.',
-            201
-        );
-    }
-}
+# Run test suite
+php artisan test --compact
+
+# Start local server
+php artisan serve
 ```
 
 ---
 
-## 🧪 الروابط الجاهزة للتجربة (Postman Endpoint Examples)
+## 🧪 Testing
 
-* **جلب جميع المنتجات (`GET`)**:
-  `http://127.0.0.1:8000/api/v1/demo/products`
-* **جلب تفاصيل منتج (`GET`)**:
-  `http://127.0.0.1:8000/api/v1/demo/products/1`
-* **إنشاء منتج (`POST`)**:
-  `http://127.0.0.1:8000/api/v1/demo/products`
-  *(إرسال بيانات `name`, `price`, `description` في الـ Body)*
-* **تعديل منتج (`PUT`)**:
-  `http://127.0.0.1:8000/api/v1/demo/products/1`
-* **حذف منتج (`DELETE`)**:
-  `http://127.0.0.1:8000/api/v1/demo/products/1`
+```bash
+php artisan test --compact
+```
+
+---
+
+## 📖 Project Guidelines & Standards
+
+For detailed architectural standards, form request rules, exception formatting, and pre-completion checklists, refer to:
+👉 [AGENTS.md](AGENTS.md)

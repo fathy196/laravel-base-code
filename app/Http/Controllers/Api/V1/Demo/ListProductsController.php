@@ -22,7 +22,7 @@ class ListProductsController extends Controller
     public function __invoke(Request $request)
     {
         $perPage = $request->get('per_page', 15);
-        $products = $this->productService->getAll((int)$perPage);
+        $products = $this->productService->getAll($perPage);
 
         return $this->success(
             ProductResource::collection($products),

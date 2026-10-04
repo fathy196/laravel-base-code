@@ -8,11 +8,17 @@ use Illuminate\Pagination\LengthAwarePaginator;
 class ProductService
 {
     /**
-     * Get all products (paginated).
+     * Get all products (paginated, supports per_page=all).
      */
-    public function getAll(int $perPage = 15): LengthAwarePaginator
+    public function getAll(int|string $perPage = 15): LengthAwarePaginator
     {
-        return DemoProduct::orderBy('id', 'desc')->paginate($perPage);
+        $query = DemoProduct::orderBy('id', 'desc');
+
+        $perPageCount = ($perPage === 'all')
+            ? max(1, (clone $query)->count())
+            : (int) $perPage;
+
+        return $query->paginate($perPageCount);
     }
 
     /**
@@ -38,6 +44,7 @@ class ProductService
     {
         $product = $this->find($id);
         $product->update($data);
+
         return $product;
     }
 
@@ -47,6 +54,7 @@ class ProductService
     public function delete(int $id): bool
     {
         $product = $this->find($id);
+
         return $product->delete();
     }
 }

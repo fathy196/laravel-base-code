@@ -1,8 +1,18 @@
 <?php
 
+use App\Helpers\ApiResponder;
+use App\Http\Middleware\SetApiLanguage;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,16 +24,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(append: [
-            \App\Http\Middleware\SetApiLanguage::class,
-            \App\Http\Middleware\CheckCompanySubscription::class,
-        ]);
-
-        $middleware->alias([
-            'check.subscription' => \App\Http\Middleware\CheckCompanySubscription::class,
+            SetApiLanguage::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->shouldRenderJsonWhen(function (\Illuminate\Http\Request $request, Throwable $e) {
+        $exceptions->shouldRenderJsonWhen(function (Request $request, Throwable $e) {
             if ($request->is('api/*')) {
                 return true;
             }
@@ -31,14 +36,14 @@ return Application::configure(basePath: dirname(__DIR__))
             return $request->expectsJson();
         });
 
-        $exceptions->render(function (Throwable $e, \Illuminate\Http\Request $request) {
+        $exceptions->render(function (Throwable $e, Request $request) {
             if (! $request->is('api/*') && ! $request->expectsJson()) {
                 return null; // Let default handler handle web requests
             }
 
             // 1. Validation Errors
-            if ($e instanceof \Illuminate\Validation\ValidationException) {
-                return \App\Helpers\ApiResponder::error(
+            if ($e instanceof ValidationException) {
+                return ApiResponder::error(
                     __('Validation failed'),
                     $e->errors(),
                     422
@@ -46,9 +51,10 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             // 2. Authentication Errors (401)
-            if ($e instanceof \Illuminate\Auth\AuthenticationException) {
+            if ($e instanceof AuthenticationException) {
                 $errMsg = $e->getMessage() === 'Unauthenticated.' || $e->getMessage() === 'Unauthenticated' ? 'Unauthorized' : $e->getMessage();
-                return \App\Helpers\ApiResponder::error(
+
+                return ApiResponder::error(
                     __($errMsg),
                     [],
                     401
@@ -56,8 +62,8 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             // 2.5 Authz (403)
-            if ($e instanceof \Illuminate\Auth\Access\AuthorizationException || $e instanceof \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException) {
-                 return \App\Helpers\ApiResponder::error(
+            if ($e instanceof AuthorizationException || $e instanceof AccessDeniedHttpException) {
+                return ApiResponder::error(
                     __('You are not allowed to perform this action'),
                     [],
                     403
@@ -65,8 +71,8 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             // 3. Not Found (404)
-            if ($e instanceof \Symfony\Component\HttpKernel\Exception\NotFoundHttpException || $e instanceof \Illuminate\Database\Eloquent\ModelNotFoundException) {
-                return \App\Helpers\ApiResponder::error(
+            if ($e instanceof NotFoundHttpException || $e instanceof ModelNotFoundException) {
+                return ApiResponder::error(
                     __('Resource not found'),
                     [],
                     404
@@ -75,11 +81,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
             // 4. General Server Error (500)
             $message = app()->hasDebugModeEnabled() ? $e->getMessage() : __('Something went wrong');
-            
-            return \App\Helpers\ApiResponder::error(
+
+            return ApiResponder::error(
                 $message,
                 app()->hasDebugModeEnabled() ? ['trace' => $e->getTrace()] : [],
-                $e instanceof \Symfony\Component\HttpKernel\Exception\HttpException ? $e->getStatusCode() : 500
+                $e instanceof HttpException ? $e->getStatusCode() : 500
             );
         });
     })->create();
