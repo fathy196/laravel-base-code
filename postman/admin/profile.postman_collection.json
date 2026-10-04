@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Admin Profile",
+    "_postman_id": "d2e8c9b2-3e4f-5a6b-0b1d-223344556677",
+    "description": "Postman collection for Admin Profile endpoints (Get Profile, Update Profile).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "lang",
+      "value": "en",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "{{lang}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "admin",
+            "profile"
+          ]
+        },
+        "description": "Fetch the currently authenticated admin's profile."
+      }
+    },
+    {
+      "name": "Update Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "{{lang}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Super Admin Updated\",\n  \"email\": \"admin.new@example.com\",\n  \"password\": \"newPassword123\",\n  \"password_confirmation\": \"newPassword123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "admin",
+            "profile"
+          ]
+        },
+        "description": "Update the authenticated admin's profile (name, email, and optionally password)."
+      }
+    }
+  ]
+}
