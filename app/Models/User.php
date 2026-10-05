@@ -20,9 +20,12 @@ class User extends Authenticatable implements JWTSubject
      * @var list<string>
      */
     protected $fillable = [
+        'national_id',
         'name',
         'email',
+        'phone',
         'password',
+        'phone_verified_at',
         'receives_notifications',
     ];
 
@@ -45,6 +48,7 @@ class User extends Authenticatable implements JWTSubject
     {
         return [
             'email_verified_at' => 'datetime',
+            'phone_verified_at' => 'datetime',
             'password' => 'hashed',
             'receives_notifications' => 'boolean',
         ];
