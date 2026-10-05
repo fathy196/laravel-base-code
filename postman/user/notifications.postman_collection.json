@@ -1,0 +1,126 @@
+{
+	"info": {
+		"_postman_id": "b3c8f124-5d91-4e2a-8c20-1a1a1a1a1a1a",
+		"name": "User Notifications",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "List Notifications",
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Accept", "value": "application/json" },
+					{ "key": "Accept-Language", "value": "{{lang}}" }
+				],
+				"url": {
+					"raw": "{{base_url}}/user/notifications?per_page=15",
+					"host": ["{{base_url}}"],
+					"path": ["user", "notifications"],
+					"query": [
+						{ "key": "per_page", "value": "15" },
+						{ "key": "page", "value": "1" }
+					]
+				}
+			}
+		},
+		{
+			"name": "Unread Count",
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Accept", "value": "application/json" },
+					{ "key": "Accept-Language", "value": "{{lang}}" }
+				],
+				"url": {
+					"raw": "{{base_url}}/user/notifications/unread-count",
+					"host": ["{{base_url}}"],
+					"path": ["user", "notifications", "unread-count"]
+				}
+			}
+		},
+		{
+			"name": "Mark As Read",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{ "key": "Accept", "value": "application/json" },
+					{ "key": "Accept-Language", "value": "{{lang}}" }
+				],
+				"url": {
+					"raw": "{{base_url}}/user/notifications/:id/read",
+					"host": ["{{base_url}}"],
+					"path": ["user", "notifications", ":id", "read"],
+					"variable": [{ "key": "id", "value": "notification-uuid" }]
+				}
+			}
+		},
+		{
+			"name": "Mark All As Read",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{ "key": "Accept", "value": "application/json" },
+					{ "key": "Accept-Language", "value": "{{lang}}" }
+				],
+				"url": {
+					"raw": "{{base_url}}/user/notifications/read-all",
+					"host": ["{{base_url}}"],
+					"path": ["user", "notifications", "read-all"]
+				}
+			}
+		},
+		{
+			"name": "Delete Notification",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{ "key": "Accept", "value": "application/json" },
+					{ "key": "Accept-Language", "value": "{{lang}}" }
+				],
+				"url": {
+					"raw": "{{base_url}}/user/notifications/:id",
+					"host": ["{{base_url}}"],
+					"path": ["user", "notifications", ":id"],
+					"variable": [{ "key": "id", "value": "notification-uuid" }]
+				}
+			}
+		},
+		{
+			"name": "Delete All Notifications",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{ "key": "Accept", "value": "application/json" },
+					{ "key": "Accept-Language", "value": "{{lang}}" }
+				],
+				"url": {
+					"raw": "{{base_url}}/user/notifications",
+					"host": ["{{base_url}}"],
+					"path": ["user", "notifications"]
+				}
+			}
+		},
+		{
+			"name": "Toggle Notification Preference",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{ "key": "Accept", "value": "application/json" },
+					{ "key": "Accept-Language", "value": "{{lang}}" }
+				],
+				"url": {
+					"raw": "{{base_url}}/user/notifications/toggle-preference",
+					"host": ["{{base_url}}"],
+					"path": ["user", "notifications", "toggle-preference"]
+				}
+			}
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{ "key": "token", "value": "{{token}}", "type": "string" }
+		]
+	}
+}

@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1\User\Notification;
+
+use App\Http\Controllers\Controller;
+use App\Services\User\Notification\NotificationService;
+use App\Traits\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class DeleteAllNotificationsController extends Controller
+{
+    use ApiResponse;
+
+    public function __construct(
+        protected NotificationService $notificationService
+    ) {}
+
+    public function __invoke(Request $request): JsonResponse
+    {
+        $this->notificationService->deleteAll($request->user());
+
+        return $this->success(
+            null,
+            __('notification.all_deleted')
+        );
+    }
+}

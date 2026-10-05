@@ -30,6 +30,7 @@ class Admin extends Authenticatable implements JWTSubject
         'email',
         'password',
         'is_active',
+        'receives_notifications',
     ];
 
     /**
@@ -52,6 +53,7 @@ class Admin extends Authenticatable implements JWTSubject
         return [
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'receives_notifications' => 'boolean',
         ];
     }
 
