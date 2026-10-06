@@ -1,0 +1,44 @@
+{
+  "info": {
+    "_postman_id": "a3b4c5d6-e7f8-9012-abcd-333333333333",
+    "name": "User Settings API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Public Settings",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/user/settings?per_page=all",
+          "host": ["{{base_url}}"],
+          "path": ["user", "settings"],
+          "query": [{ "key": "per_page", "value": "all" }]
+        }
+      }
+    },
+    {
+      "name": "Show Setting by Key",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/user/settings/site_title",
+          "host": ["{{base_url}}"],
+          "path": ["user", "settings", "site_title"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "lang", "value": "en" }
+  ]
+}

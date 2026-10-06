@@ -1,0 +1,43 @@
+{
+  "info": {
+    "_postman_id": "a4b5c6d7-e8f9-0123-abcd-444444444444",
+    "name": "User Static Pages API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Active Pages",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/user/pages",
+          "host": ["{{base_url}}"],
+          "path": ["user", "pages"]
+        }
+      }
+    },
+    {
+      "name": "Show Page Details by Key",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/user/pages/privacy-policy",
+          "host": ["{{base_url}}"],
+          "path": ["user", "pages", "privacy-policy"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "lang", "value": "en" }
+  ]
+}

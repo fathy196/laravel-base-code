@@ -1,0 +1,100 @@
+{
+  "info": {
+    "_postman_id": "a2b3c4d5-e6f7-8901-abcd-222222222222",
+    "name": "Admin Pages API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Pages",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/pages?per_page=15",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "pages"],
+          "query": [{ "key": "per_page", "value": "15" }]
+        }
+      }
+    },
+    {
+      "name": "Show Page by Key or ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/pages/privacy-policy",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "pages", "privacy-policy"]
+        }
+      }
+    },
+    {
+      "name": "Create Page",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"privacy-policy\",\n  \"is_active\": true,\n  \"sort_order\": 1,\n  \"translations\": [\n    {\n      \"language_id\": 1,\n      \"title\": \"Privacy Policy\",\n      \"description\": \"<p>English Privacy Policy content...</p>\"\n    },\n    {\n      \"language_id\": 2,\n      \"title\": \"سياسة الخصوصية\",\n      \"description\": \"<p>محتوى سياسة الخصوصية بالعربية...</p>\"\n    }\n  ],\n  \"items\": [\n    {\n      \"sort_order\": 1,\n      \"is_active\": true,\n      \"translations\": [\n        {\n          \"language_id\": 1,\n          \"title\": \"Data Collection\",\n          \"description\": \"We collect basic info.\"\n        },\n        {\n          \"language_id\": 2,\n          \"title\": \"جمع البيانات\",\n          \"description\": \"نجمع البيانات الأساسية.\"\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/pages",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "pages"]
+        }
+      }
+    },
+    {
+      "name": "Toggle Page Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/pages/1/toggle",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "pages", "1", "toggle"]
+        }
+      }
+    },
+    {
+      "name": "Delete Page",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/pages/1",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "pages", "1"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "lang", "value": "en" }
+  ]
+}
