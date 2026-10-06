@@ -9,14 +9,14 @@ class ContactMessageService
 {
     public function list(array $filters = [], int|string $perPage = 15): LengthAwarePaginator
     {
-        $query = ContactMessage::query()->with('user');
+        $query = ContactMessage::query()->with(['user', 'inquiryType.translations']);
 
         if (! empty($filters['status'])) {
             $query->where('status', $filters['status']);
         }
 
-        if (! empty($filters['inquiry_type'])) {
-            $query->where('inquiry_type', $filters['inquiry_type']);
+        if (! empty($filters['inquiry_type_id'])) {
+            $query->where('inquiry_type_id', $filters['inquiry_type_id']);
         }
 
         if (! empty($filters['user_id'])) {
@@ -42,7 +42,7 @@ class ContactMessageService
 
     public function findById(int $id): ContactMessage
     {
-        return ContactMessage::with('user')->findOrFail($id);
+        return ContactMessage::with(['user', 'inquiryType.translations'])->findOrFail($id);
     }
 
     public function updateStatus(int $id, string $status, ?string $adminNotes = null): ContactMessage
@@ -60,7 +60,7 @@ class ContactMessageService
 
         $message->update($updateData);
 
-        return $message->fresh(['user']);
+        return $message->fresh(['user', 'inquiryType.translations']);
     }
 
     public function delete(int $id): bool

@@ -1,0 +1,28 @@
+{
+  "info": {
+    "_postman_id": "c2d3e4f5-a6b7-8901-abcd-888888888888",
+    "name": "User Inquiry Types API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Active Inquiry Types",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/user/inquiry-types",
+          "host": ["{{base_url}}"],
+          "path": ["user", "inquiry-types"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "lang", "value": "en" }
+  ]
+}

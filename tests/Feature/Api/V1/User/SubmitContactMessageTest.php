@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Api\V1\User;
 
+use App\Models\InquiryType;
+use App\Models\Language;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -10,12 +12,23 @@ class SubmitContactMessageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guest_can_submit_contact_message(): void
+    protected InquiryType $inquiryType;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $en = Language::create(['code' => 'en', 'name' => 'English', 'is_active' => true]);
+        $this->inquiryType = InquiryType::create(['key' => 'insurance_request', 'is_active' => true]);
+        $this->inquiryType->translations()->create(['language_id' => $en->id, 'name' => 'Insurance Request']);
+    }
+
+    public function test_guest_can_submit_contact_message_with_inquiry_type_id(): void
     {
         $response = $this->postJson('/api/v1/user/contact-messages', [
             'name' => 'John Guest',
             'phone' => '0501112233',
-            'inquiry_type' => 'insurance_request',
+            'inquiry_type_id' => $this->inquiryType->id,
             'order_number' => 'ORD-100',
             'message' => 'Hello, I have a question regarding plans.',
         ]);
@@ -27,7 +40,8 @@ class SubmitContactMessageTest extends TestCase
             ->assertJsonFragment([
                 'name' => 'John Guest',
                 'phone' => '0501112233',
-                'inquiry_type' => 'insurance_request',
+                'inquiry_type_id' => $this->inquiryType->id,
+                'inquiry_type' => 'Insurance Request',
                 'order_number' => 'ORD-100',
                 'status' => 'pending',
             ]);
@@ -35,19 +49,18 @@ class SubmitContactMessageTest extends TestCase
         $this->assertDatabaseHas('contact_messages', [
             'name' => 'John Guest',
             'phone' => '0501112233',
-            'inquiry_type' => 'insurance_request',
+            'inquiry_type_id' => $this->inquiryType->id,
         ]);
     }
 
-    public function test_guest_validation_requires_name_and_phone(): void
+    public function test_guest_validation_requires_name_and_phone_and_inquiry_type_id(): void
     {
         $response = $this->postJson('/api/v1/user/contact-messages', [
-            'inquiry_type' => 'general',
             'message' => 'Some message',
         ]);
 
         $response->assertStatus(422)
-            ->assertJsonValidationErrors(['name', 'phone']);
+            ->assertJsonValidationErrors(['name', 'phone', 'inquiry_type_id']);
     }
 
     public function test_authenticated_user_can_submit_contact_message_without_reentering_name_and_phone(): void
@@ -62,7 +75,7 @@ class SubmitContactMessageTest extends TestCase
         $response = $this->withHeaders([
             'Authorization' => "Bearer {$token}",
         ])->postJson('/api/v1/user/contact-messages', [
-            'inquiry_type' => 'technical_support',
+            'inquiry_type_id' => $this->inquiryType->id,
             'order_number' => 'ORD-500',
             'message' => 'Technical support request message.',
         ]);
@@ -74,13 +87,14 @@ class SubmitContactMessageTest extends TestCase
             ->assertJsonFragment([
                 'name' => 'Logged User',
                 'phone' => '0559990011',
-                'inquiry_type' => 'technical_support',
+                'inquiry_type_id' => $this->inquiryType->id,
             ]);
 
         $this->assertDatabaseHas('contact_messages', [
             'user_id' => $user->id,
             'name' => 'Logged User',
             'phone' => '0559990011',
+            'inquiry_type_id' => $this->inquiryType->id,
         ]);
     }
 
@@ -91,7 +105,7 @@ class SubmitContactMessageTest extends TestCase
 
         $this->withHeaders(['Authorization' => "Bearer {$token}"])
             ->postJson('/api/v1/user/contact-messages', [
-                'inquiry_type' => 'general',
+                'inquiry_type_id' => $this->inquiryType->id,
                 'message' => 'User ticket 1',
             ]);
 
@@ -104,7 +118,7 @@ class SubmitContactMessageTest extends TestCase
                 'success' => true,
             ])
             ->assertJsonFragment([
-                'inquiry_type' => 'general',
+                'inquiry_type_id' => $this->inquiryType->id,
                 'message' => 'User ticket 1',
             ]);
     }

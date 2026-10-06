@@ -19,7 +19,8 @@ class SubmitContactMessageRequest extends FormRequest
             'name' => [$isAuth ? 'nullable' : 'required', 'string', 'max:255'],
             'phone' => [$isAuth ? 'nullable' : 'required', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
-            'inquiry_type' => ['required', 'string', 'max:100'],
+            'inquiry_type_id' => ['required', 'exists:inquiry_types,id'],
+            'inquiry_type' => ['nullable', 'string', 'max:100'],
             'order_number' => ['nullable', 'string', 'max:100'],
             'message' => ['required', 'string', 'max:5000'],
         ];

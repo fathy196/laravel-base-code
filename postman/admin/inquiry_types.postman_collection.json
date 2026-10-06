@@ -1,0 +1,68 @@
+{
+  "info": {
+    "_postman_id": "c1d2e3f4-a5b6-7890-abcd-777777777777",
+    "name": "Admin Inquiry Types API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List Inquiry Types",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/inquiry-types?per_page=15",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "inquiry-types"],
+          "query": [{ "key": "per_page", "value": "15" }]
+        }
+      }
+    },
+    {
+      "name": "Create Inquiry Type",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"new_type\",\n  \"is_active\": true,\n  \"sort_order\": 6,\n  \"translations\": [\n    {\n      \"language_id\": 1,\n      \"name\": \"New Category\"\n    },\n    {\n      \"language_id\": 2,\n      \"name\": \"تصنيف جديد\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/admin/inquiry-types",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "inquiry-types"]
+        }
+      }
+    },
+    {
+      "name": "Toggle Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept-Language", "value": "{{lang}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/admin/inquiry-types/1/toggle",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "inquiry-types", "1", "toggle"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "lang", "value": "en" }
+  ]
+}
