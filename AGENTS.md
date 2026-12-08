@@ -1,4 +1,4 @@
-# Al-Wathiqa API Architecture Standards & Agent Guidelines
+# Example API Architecture Standards & Agent Guidelines
 
 These standards are **mandatory** for every feature, module, and modification in this project. Every AI agent or developer working on this codebase must adhere strictly to these rules.
 

@@ -16,7 +16,7 @@ Provides administrative endpoints to view, search, filter, update status (`pendi
 
 ## 3. Query Parameters (`GET /api/v1/admin/contact-messages`)
 - `status`: `pending` | `in_progress` | `closed`
-- `inquiry_type`: e.g. `insurance_request`, `general`, `complaint`, `technical_support`
+- `inquiry_type`: e.g. `general_inquiry`, `complaint`, `technical_support`
 - `search`: Search term matching `name`, `phone`, `order_number`, or `message`
 - `per_page`: `15` | `25` | `50` | `all`
 
@@ -42,9 +42,9 @@ Provides administrative endpoints to view, search, filter, update status (`pendi
     "name": "Ahmed Ali",
     "phone": "0501234567",
     "email": "ahmed@example.com",
-    "inquiry_type": "insurance_request",
+    "inquiry_type": "general_inquiry",
     "order_number": "ORD-9921",
-    "message": "I would like to inquire about medical insurance plans.",
+    "message": "I would like to know more about your services.",
     "status": "closed",
     "admin_notes": "Issue resolved and customer contacted via phone.",
     "replied_at": "2026-10-06 12:00:00",

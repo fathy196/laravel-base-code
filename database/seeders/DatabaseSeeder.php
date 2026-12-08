@@ -29,9 +29,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Admin::firstOrCreate(
-            ['email' => 'wathiqa@admin.com'],
+            ['email' => 'admin@example.com'],
             [
-                'name' => 'Al-Wathiqa Admin',
+                'name' => 'Example Admin',
                 'password' => '123456789',
                 'is_active' => true,
             ]

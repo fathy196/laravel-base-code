@@ -27,18 +27,18 @@ Accept-Language: ar | en
   "data": [
     {
       "id": 1,
-      "key": "insurance_request",
-      "name": "طلب تأمين"
+      "key": "general_inquiry",
+      "name": "استفسار عام"
     },
     {
       "id": 2,
-      "key": "policy",
-      "name": "وثيقة"
+      "key": "technical_support",
+      "name": "الدعم الفني"
     },
     {
       "id": 3,
-      "key": "claim",
-      "name": "مطالبة"
+      "key": "complaint",
+      "name": "شكوى"
     },
     {
       "id": 4,

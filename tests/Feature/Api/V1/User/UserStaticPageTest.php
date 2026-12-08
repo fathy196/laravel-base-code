@@ -28,7 +28,7 @@ class UserStaticPageTest extends TestCase
     {
         Setting::create([
             'key' => 'system_email',
-            'value' => 'contact@alwathiqa.com',
+            'value' => 'contact@example.com',
             'type' => 'text',
             'group' => 'contact',
             'is_public' => true,
@@ -41,7 +41,7 @@ class UserStaticPageTest extends TestCase
                 'success' => true,
                 'data' => [
                     'key' => 'system_email',
-                    'value' => 'contact@alwathiqa.com',
+                    'value' => 'contact@example.com',
                 ],
             ]);
     }

@@ -19,8 +19,8 @@ class SubmitContactMessageTest extends TestCase
         parent::setUp();
 
         $en = Language::create(['code' => 'en', 'name' => 'English', 'is_active' => true]);
-        $this->inquiryType = InquiryType::create(['key' => 'insurance_request', 'is_active' => true]);
-        $this->inquiryType->translations()->create(['language_id' => $en->id, 'name' => 'Insurance Request']);
+        $this->inquiryType = InquiryType::create(['key' => 'general_inquiry', 'is_active' => true]);
+        $this->inquiryType->translations()->create(['language_id' => $en->id, 'name' => 'General Inquiry']);
     }
 
     public function test_guest_can_submit_contact_message_with_inquiry_type_id(): void
@@ -41,7 +41,7 @@ class SubmitContactMessageTest extends TestCase
                 'name' => 'John Guest',
                 'phone' => '0501112233',
                 'inquiry_type_id' => $this->inquiryType->id,
-                'inquiry_type' => 'Insurance Request',
+                'inquiry_type' => 'General Inquiry',
                 'order_number' => 'ORD-100',
                 'status' => 'pending',
             ]);

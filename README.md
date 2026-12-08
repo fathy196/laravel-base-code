@@ -1,4 +1,4 @@
-# Al-Wathiqa / Enterprise Clean Laravel API Boilerplate 🚀
+# Example / Enterprise Clean Laravel API Boilerplate 🚀
 
 A production-ready, highly structured Laravel RESTful API starter kit and architecture template designed for multi-actor platforms (Admin, User, Company, etc.), mobile app backends, and dashboard systems.
 

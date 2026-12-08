@@ -27,7 +27,7 @@ Accept-Language: ar | en
   "message": "Settings retrieved successfully.",
   "data": {
     "key": "contact_email",
-    "value": "info@alwathiqa.com",
+    "value": "info@example.com",
     "type": "text",
     "group": "contact"
   }

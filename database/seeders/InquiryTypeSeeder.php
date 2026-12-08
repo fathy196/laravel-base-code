@@ -15,22 +15,22 @@ class InquiryTypeSeeder extends Seeder
 
         $items = [
             [
-                'key' => 'insurance_request',
+                'key' => 'general_inquiry',
                 'sort_order' => 1,
-                'en' => 'Insurance Request',
-                'ar' => 'طلب تأمين',
+                'en' => 'General Inquiry',
+                'ar' => 'استفسار عام',
             ],
             [
-                'key' => 'policy',
+                'key' => 'technical_support',
                 'sort_order' => 2,
-                'en' => 'Policy',
-                'ar' => 'وثيقة',
+                'en' => 'Technical Support',
+                'ar' => 'الدعم الفني',
             ],
             [
-                'key' => 'claim',
+                'key' => 'complaint',
                 'sort_order' => 3,
-                'en' => 'Claim',
-                'ar' => 'مطالبة',
+                'en' => 'Complaint',
+                'ar' => 'شكوى',
             ],
             [
                 'key' => 'payment_invoice',

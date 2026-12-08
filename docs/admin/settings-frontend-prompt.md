@@ -41,7 +41,7 @@ Content-Type: application/json
 ```json
 {
   "key": "contact_email",
-  "value": "support@alwathiqa.com",
+  "value": "support@example.com",
   "type": "text",
   "group": "contact",
   "is_public": true,
@@ -57,7 +57,7 @@ Content-Type: application/json
   "data": {
     "id": 1,
     "key": "contact_email",
-    "value": "support@alwathiqa.com",
+    "value": "support@example.com",
     "type": "text",
     "group": "contact",
     "is_public": true,
@@ -75,7 +75,7 @@ Content-Type: application/json
   "settings": [
     {
       "key": "contact_email",
-      "value": "info@alwathiqa.com"
+      "value": "info@example.com"
     },
     {
       "key": "contact_phone",

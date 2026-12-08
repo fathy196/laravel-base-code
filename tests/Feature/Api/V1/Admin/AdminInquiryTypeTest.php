@@ -36,17 +36,17 @@ class AdminInquiryTypeTest extends TestCase
         $response = $this->withHeaders([
             'Authorization' => "Bearer {$this->token}",
         ])->postJson('/api/v1/admin/inquiry-types', [
-            'key' => 'insurance_request',
+            'key' => 'general_inquiry',
             'is_active' => true,
             'sort_order' => 1,
             'translations' => [
                 [
                     'language_id' => $this->en->id,
-                    'name' => 'Insurance Request',
+                    'name' => 'General Inquiry',
                 ],
                 [
                     'language_id' => $this->ar->id,
-                    'name' => 'طلب تأمين',
+                    'name' => 'استفسار عام',
                 ],
             ],
         ]);
@@ -56,18 +56,18 @@ class AdminInquiryTypeTest extends TestCase
                 'success' => true,
             ])
             ->assertJsonFragment([
-                'key' => 'insurance_request',
-                'name' => 'Insurance Request',
+                'key' => 'general_inquiry',
+                'name' => 'General Inquiry',
             ]);
 
-        $this->assertDatabaseHas('inquiry_types', ['key' => 'insurance_request']);
-        $this->assertDatabaseHas('inquiry_type_translations', ['name' => 'Insurance Request']);
-        $this->assertDatabaseHas('inquiry_type_translations', ['name' => 'طلب تأمين']);
+        $this->assertDatabaseHas('inquiry_types', ['key' => 'general_inquiry']);
+        $this->assertDatabaseHas('inquiry_type_translations', ['name' => 'General Inquiry']);
+        $this->assertDatabaseHas('inquiry_type_translations', ['name' => 'استفسار عام']);
     }
 
     public function test_admin_can_toggle_inquiry_type_status(): void
     {
-        $type = InquiryType::create(['key' => 'claim', 'is_active' => true]);
+        $type = InquiryType::create(['key' => 'complaint', 'is_active' => true]);
 
         $response = $this->withHeaders([
             'Authorization' => "Bearer {$this->token}",

@@ -50,7 +50,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"key\": \"site_title\",\n  \"value\": \"Al Wathiqa Platform\",\n  \"type\": \"text\",\n  \"group\": \"general\",\n  \"is_public\": true,\n  \"description\": \"System title\"\n}"
+          "raw": "{\n  \"key\": \"site_title\",\n  \"value\": \"Example Platform\",\n  \"type\": \"text\",\n  \"group\": \"general\",\n  \"is_public\": true,\n  \"description\": \"System title\"\n}"
         },
         "url": {
           "raw": "{{base_url}}/admin/settings",
@@ -71,7 +71,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"value\": \"Al Wathiqa Updated Title\",\n  \"is_public\": true\n}"
+          "raw": "{\n  \"value\": \"Example Updated Title\",\n  \"is_public\": true\n}"
         },
         "url": {
           "raw": "{{base_url}}/admin/settings/site_title",
@@ -92,7 +92,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"settings\": [\n    {\n      \"key\": \"site_title\",\n      \"value\": \"Al Wathiqa Platform\"\n    },\n    {\n      \"key\": \"contact_email\",\n      \"value\": \"contact@alwathiqa.com\"\n    }\n  ]\n}"
+          "raw": "{\n  \"settings\": [\n    {\n      \"key\": \"site_title\",\n      \"value\": \"Example Platform\"\n    },\n    {\n      \"key\": \"contact_email\",\n      \"value\": \"contact@example.com\"\n    }\n  ]\n}"
         },
         "url": {
           "raw": "{{base_url}}/admin/settings/bulk",

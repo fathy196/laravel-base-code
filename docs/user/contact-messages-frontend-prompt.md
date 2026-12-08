@@ -18,7 +18,7 @@ Allows visitors (Guests) and logged-in users (Auth Users) to submit support tick
 - `name` (string, required): Full Name
 - `phone` (string, required): Phone Number
 - `email` (string, optional): Email Address
-- `inquiry_type` (string, required): Type of Inquiry (e.g., `insurance_request`, `general`, `complaint`, `technical_support`)
+- `inquiry_type` (string, required): Type of Inquiry (e.g., `general_inquiry`, `complaint`, `technical_support`)
 - `order_number` (string, optional): Related Order / Policy Number
 - `message` (string, required): Message Details
 
@@ -39,9 +39,9 @@ Allows visitors (Guests) and logged-in users (Auth Users) to submit support tick
 {
   "name": "Ahmed Ali",
   "phone": "0501234567",
-  "inquiry_type": "insurance_request",
+  "inquiry_type": "general_inquiry",
   "order_number": "ORD-9921",
-  "message": "I would like to inquire about medical insurance plans."
+  "message": "I would like to know more about your services."
 }
 ```
 
@@ -55,9 +55,9 @@ Allows visitors (Guests) and logged-in users (Auth Users) to submit support tick
     "name": "Ahmed Ali",
     "phone": "0501234567",
     "email": null,
-    "inquiry_type": "insurance_request",
+    "inquiry_type": "general_inquiry",
     "order_number": "ORD-9921",
-    "message": "I would like to inquire about medical insurance plans.",
+    "message": "I would like to know more about your services.",
     "status": "pending",
     "created_at": "2026-10-06 11:30:00"
   }

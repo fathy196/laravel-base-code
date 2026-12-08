@@ -19,17 +19,17 @@ Allows Admins to manage inquiry categories/types used in the Contact Us dropdown
 ## 3. Create Inquiry Type Request (`POST /api/v1/admin/inquiry-types`)
 ```json
 {
-  "key": "insurance_request",
+  "key": "general_inquiry",
   "is_active": true,
   "sort_order": 1,
   "translations": [
     {
       "language_id": 1,
-      "name": "Insurance Request"
+      "name": "General Inquiry"
     },
     {
       "language_id": 2,
-      "name": "طلب تأمين"
+      "name": "استفسار عام"
     }
   ]
 }

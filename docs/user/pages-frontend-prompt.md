@@ -29,7 +29,7 @@ Accept-Language: ar | en
     "key": "privacy-policy",
     "title": "Privacy Policy",
     "description": "<p>Full localized privacy policy content...</p>",
-    "meta_title": "Privacy Policy - Al Wathiqa",
+    "meta_title": "Privacy Policy - Example App",
     "meta_description": "Our official privacy policy statement",
     "image_url": "http://localhost:8000/storage/pages/privacy.png",
     "items": [

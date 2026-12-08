@@ -27,7 +27,7 @@ class AdminSettingTest extends TestCase
     {
         Setting::create([
             'key' => 'site_name',
-            'value' => 'Al Wathiqa',
+            'value' => 'Example App',
             'type' => 'text',
             'group' => 'general',
             'is_public' => true,
@@ -43,7 +43,7 @@ class AdminSettingTest extends TestCase
             ])
             ->assertJsonFragment([
                 'key' => 'site_name',
-                'value' => 'Al Wathiqa',
+                'value' => 'Example App',
             ]);
     }
 
